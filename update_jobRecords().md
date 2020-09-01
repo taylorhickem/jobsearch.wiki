@@ -22,7 +22,7 @@ sample code calling .update_jobRecords() from a **JobSearchWebsite** object name
     jobsite.update_jobRecords()
 
 ```
-The report is created through repeated query calls to .jobRecords_query() in a loop for different salary and search keywords _cat_. Each of these queries is appended cumulatively so that all of the records are collected into one **DataFrame** _jobs_
+The report is created through repeated query calls to [.jobRecords_query()](https://github.com/taylorhickem/jobsearch/wiki/.jobRecords_query()) in a loop for different salary and search keywords _cat_. Each of these queries is appended cumulatively so that all of the records are collected into one **DataFrame** _jobs_
 
 ```
     def update_jobRecords(self):
