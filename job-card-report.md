@@ -15,45 +15,14 @@ the feature is performed through combination of several new functions in the cla
 
 class : JobSearchWebsite
 new functions :
-1. .update_jobRecords()          creates a csv report of job openings
+1. [.update_jobRecords()](https://github.com/taylorhickem/jobsearch/wiki/update_jobRecords())          creates a csv report of job openings
 2. .jobRecords_query()            returns a pandas DataFrame of jobs from query parameters - salary, search keyword
 3. .jobsearch_URLquery()        returns a pandas DataFrame from a single page query
 4. .get_jobRecord_fromcard() returns a dictionary of job card fields from a jobcard BeautifulSoup **Tag** object
  
+###  [.update_jobRecords()](https://github.com/taylorhickem/jobsearch/wiki/update_jobRecords())
 
-###  .update_jobRecords()
-
-sample code for calling .update_jobRecords() from a **JobSearchWebsite** object _jobsite_
-
-```
-    categories = ['Consulting','Engineering','Design']
-    salaryLevels = [6000]
-    jobsite = JobSearchWebsite()
-    jobsite.load()
-    jobsite.set_report_parameters(salaryLevels,categories)
-    jobsite.update_jobRecords()
-
-```
-The report is created through repeated query calls to .jobRecords_query() in a loop for different salary and search keywords _cat_. Each of these queries is appended cumulatively so that all of the records are collected into one **DataFrame** _jobs_
-
-```
-    def update_jobRecords(self):
-        ...
-        for salary in self.salaryLevels:
-            for cat in self.categories:
-                    ....
-                    jobs = self.jobRecords_query(salary, cat, self.employmentType)
-
-```
-duplicates are dropped on the key _jobid_ and _jobs_ is exported to csv
-
-```
-            self.jobs['records'] = self.jobs['records'].append(jobs)
-            self.jobs['records'].drop_duplicates(subset=['jobid'],inplace=True)
-            ....
-        self.jobs['records'].to_csv(self.jobs['filename'],index=False)
-
-```
+The report is created through repeated query calls to .jobRecords_query() in a loop for different salary and search keywords _cat_. Each of these queries is appended cumulatively so that all of the records are collected into one **DataFrame** _jobs_. Duplicates are dropped on the key _jobid_ and _jobs_ is exported to csv.
 
 ###  .jobRecords_query()
 1. Identify the list of job cards card           
