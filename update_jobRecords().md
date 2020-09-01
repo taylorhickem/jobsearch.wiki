@@ -1,4 +1,5 @@
 ### class : JobSearchWebsite
+main page [job card report](https://github.com/taylorhickem/jobsearch/wiki/job-card-report/)
 
 ### description 
 ceates a csv report of job openings
