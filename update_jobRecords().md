@@ -1,4 +1,3 @@
-## update_jobRecords()
 ### class : JobSearchWebsite
 
 ### description 
