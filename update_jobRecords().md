@@ -5,7 +5,7 @@ main page [job card report](https://github.com/taylorhickem/jobsearch/wiki/job-c
 ceates a csv report of job openings
 
 ### output
-None, exports a csv file to hard disc
+None, exports a csv file to hard disc and updates sql database table 'job'
 
 ### inputs
 None, query settings are specified prior to calling this method using .set_report_parameters()
@@ -33,12 +33,16 @@ The report is created through repeated query calls to [.jobRecords_query()](http
                     jobs = self.jobRecords_query(salary, cat, self.employmentType)
 
 ```
-duplicates are dropped on the key _jobid_ and _jobs_ is exported to csv
+the new records are exported to csv
+```     
+        jobs.to_csv(self.jobs['filename'],index=False)
+```
+duplicates are dropped on the key _jobid_ and _jobs_ the records are updated in the database to the 'job' table
 
 ```
             self.jobs['records'] = self.jobs['records'].append(jobs)
             self.jobs['records'].drop_duplicates(subset=['jobid'],inplace=True)
             ....
-        self.jobs['records'].to_csv(self.jobs['filename'],index=False)
+        database.add_jobs(self.jobs['records'],append=False)
 
 ```
