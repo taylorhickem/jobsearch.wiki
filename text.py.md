@@ -7,7 +7,6 @@ module for text analysis of job profile information.
       (2) 'titles' : list of jobs with new fields added
 * tags DataFrame of pre-defined keyword tags with their properties
 * score_key {} nested dictionary version of tags for easy reference of score for a (tag type, tag label) pair
-* match DataFrame of clean_title, match_auto and match_man. equivalent to the sqlite db version
 
 ## reports
 * job title report : cleans up position title, extracts keyword tags and scores the title from the tags
