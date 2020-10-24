@@ -47,30 +47,8 @@ The process is divided into two general steps - scoring and filtering and 5 sub-
 * _screened_ DataFrame of positions with match score, clean title and filter to reject non-matches, sorted by match score and week
 
 ## sub-functions 
-1. update_matches()     scores positions using text.py, current openings and the tags table. 
+1. [update_matches()](https://github.com/taylorhickem/jobsearch/wiki/update_matches())     scores positions using text.py, current openings and the tags table. 
 2. update_screened()    drops the rejected positions and filters for recent based on posted_date
-
-## update_matches()
-uses _text.run_jobtitle_report()_ to extract tags and calculate the match score, then
-filters the results and updates the sqlite db table 'match' using _database.update_match()_
-
-code
-```
-def score_positions():
-    ...
-    tx.load_jobs(jobs)
-    tx.load_tags(tags)
-    tx.run_jobtitle_report()
-    titles = tx.jobs['titles'].copy()
-
-def update_matches():
-    ...
-    score_positions()
-    #fields to keep : jobid, clean_title, match_auto
-    fields = ['jobid','clean_title','match_auto']
-    matches = titles[fields].copy()
-    db.update_match(matches)
-```
 
 ## update_screened() 
 drops the rejected positions and filters for recent based on posted_date, then posts to gsheet
