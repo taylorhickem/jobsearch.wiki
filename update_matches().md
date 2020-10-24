@@ -8,7 +8,7 @@ import text as tx
 ```
 
 ## description
-uses _text.run_jobtitle_report()_ to cleanup title, extract tags and score the clean title.
+uses [text.run_jobtitle_report()](https://github.com/taylorhickem/jobsearch/wiki/text.py#run_jobtitle_report) to cleanup title, extract tags and score the clean title.
 stores results in DatFrame _titles_. Uses _database.update_match()_ to update the sqlite _match_ table
 
 code 
