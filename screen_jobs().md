@@ -51,8 +51,8 @@ The process is divided into two general steps - scoring and filtering and 5 sub-
 2. update_screened()    drops the rejected positions and filters for recent based on posted_date
 
 ## update_screened() 
-drops the rejected positions and filters for recent based on posted_date, then posts to gsheet using [database.post_jobs_to_gsheet()](https://github.com/taylorhickem/jobsearch/wiki/post_jobs_to_gsheet())
-uses _add_weeks()_ to add new field _week_ - the # of weeks from the current week
+drops the rejected positions and filters for recent based on posted_date, then posts to gsheet using [database.post_jobs_to_gsheet()](https://github.com/taylorhickem/jobsearch/wiki/post_jobs_to_gsheet()).
+Uses _add_weeks()_ to add new field _week_ - the # of weeks from the current week
 
 ``` ...
     weeks = FILTER_SETTINGS['age_weeks']
