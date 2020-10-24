@@ -1,5 +1,5 @@
 ## module description
-This module performs operations on the sql database _jobs.db_ and updates the google spreadsheet (gsheet)
+This module performs operations on the sql database _jobs.db_ and updates the google spreadsheet aka _gsheet_ (functions not shown here)
 
 ## associated file(s)
 jobs.db
