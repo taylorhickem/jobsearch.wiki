@@ -2,7 +2,7 @@
 takes _jobs_ a pandas DataFrame and posts to a pre-determined google spreadsheet location
 
 ## module location
-report.py
+_database.py_
 
 ## inputs
 * _jobs_ (pandas DataFrame) table of job openings
@@ -19,18 +19,30 @@ each of these parameters are manually set customized to the spreadsheet
 import gsheet.api as gs
 
 ## code
+the workbook id, range id are stored in a dictionary GSHEET_CONFIG
+
+```
+    wkbid = GSHEET_CONFIG['wkbid']
+    rngid = GSHEET_CONFIG[rng_code]
+```
+
 first _engine_ is created as an instance of the custom SheetsEngine wrapper class that uses the Google Sheets python API
+
+``` ...
+    engine = gs.SheetsEngine()
+    ...
+```
+
 the spreadsheet values are converted as string to a list. The existing content on the sheet is cleared, and then
 the results are written using custom method _set_rangevalues()_
 
-```
-post_jobs_to_gsheet(jobs)
-    ...
-    engine = gs.SheetsEngine()
 
+```
+def post_to_gsheet(df,rng_code):
+    ...
     #values is a 2D list [[]]
-    values = jobs.values.astype('str').tolist()
-    engine.clear_rangevalues(wkbid,rngid)
+    values = df.values.astype('str').tolist()
+    gs_engine.clear_rangevalues(wkbid,rngid)
     #write values - this method writes everything as a string
-    engine.set_rangevalues(wkbid,rngid,values)
+    gs_engine.set_rangevalues(wkbid,rngid,values)
 ```
