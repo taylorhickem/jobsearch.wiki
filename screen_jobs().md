@@ -1,5 +1,5 @@
 ## module
-_match.py_ with wrapper in _report.py_ uses _text.py_ for the text analysis and scoring
+_match.py_ with wrapper in _report.py_ uses [text.py](https://github.com/taylorhickem/jobsearch/wiki/text.py) for the text analysis and scoring
 
 ## description
 screens jobs based on matching keyword tags. 
@@ -47,7 +47,7 @@ The process is divided into two general steps - scoring and filtering and 5 sub-
 * _screened_ DataFrame of positions with match score, clean title and filter to reject non-matches, sorted by match score and week
 
 ## sub-functions 
-1. [update_matches()](https://github.com/taylorhickem/jobsearch/wiki/update_matches())     scores positions using text.py, current openings and the tags table. 
+1. [update_matches()](https://github.com/taylorhickem/jobsearch/wiki/update_matches())     scores positions using [text.py](https://github.com/taylorhickem/jobsearch/wiki/text.py), current openings and the tags table. 
 2. update_screened()    drops the rejected positions and filters for recent based on posted_date
 
 ## update_screened() 
