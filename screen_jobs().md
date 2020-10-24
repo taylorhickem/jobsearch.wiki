@@ -6,7 +6,7 @@ screens jobs based on matching keyword tags.
 The process is divided into two general steps - scoring and filtering and 5 sub-processes
 
 1. [text.run_jobtitle_report()](https://github.com/taylorhickem/jobsearch/wiki/text.py#run_jobtitle_report) cleanup title and extract tags
-2. [text.run_jobtitle_report()](https://github.com/taylorhickem/jobsearch/wiki/text.py#run_jobtitle_report) score the clean title from extracted tags.
+2. [text.run_jobtitle_report()](https://github.com/taylorhickem/jobsearch/wiki/text.py#score_title) score the clean title from extracted tags.
 3. The screened table drops the reject scores and filters for current applications based on posted_date by week
 4. The inputs are the job and tag tables and there are two outputs an updated sqlite table ‘match’ 
 5. The screened jobs are then posted to gsheet.
