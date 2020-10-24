@@ -26,10 +26,10 @@ the workbook id, range id are stored in a dictionary GSHEET_CONFIG where the ran
     rngid = GSHEET_CONFIG[rng_code]
 ```
 
-first _engine_ is created as an instance of the custom SheetsEngine wrapper class that uses the Google Sheets python API
+first _gs_engine_ is created as an instance of the custom SheetsEngine wrapper class that uses the Google Sheets python API
 
 ``` ...
-    engine = gs.SheetsEngine()
+    gs_engine = gs.SheetsEngine()
     ...
 ```
 
