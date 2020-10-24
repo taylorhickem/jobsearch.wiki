@@ -137,7 +137,7 @@ def classify_title(titleStr):
 ```
 
 ### score_title()
-Uses score_key to assign a score based on lookup from the tags table.  For each job title with multiple scores, the logic is first if there is ANY reject (-1) then the score is reject, and then else if there is ANY match (+1) then the score is match. Otherwise the score is ‘None’ 
+Uses score_key to assign a score based on lookup from the tags table.  For each job title with multiple tag scores, the logic is first if there is ANY reject (-1) then the score is rejected with a -1 assigned, otherwise the score is the sum of the tag scores.
 
 code
 
@@ -152,7 +152,7 @@ code
     match_score = None
     if -1 in scores:
         match_score = -1
-    elif 1 in scores:
-        match_score = 1
+    else:
+        match_score = sum([0 if x is None else x for x in scores])
     ...
 ```
