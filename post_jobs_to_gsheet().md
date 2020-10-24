@@ -19,7 +19,7 @@ each of these parameters are manually set customized to the spreadsheet
 import gsheet.api as gs
 
 ## code
-the workbook id, range id are stored in a dictionary GSHEET_CONFIG
+the workbook id, range id are stored in a dictionary GSHEET_CONFIG where the ranges are stored with a key _rng_code_ ex : 'openings'
 
 ```
     wkbid = GSHEET_CONFIG['wkbid']
