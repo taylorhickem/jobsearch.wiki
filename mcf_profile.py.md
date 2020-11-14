@@ -67,6 +67,7 @@ import text
 * load()
 * profile_url()
 * update_job_profiles()
+* get_profileRecord()
 * update_db()
 
 ## load()
@@ -95,7 +96,7 @@ def profile_url(urlid,mainURL=None):
 ```
 
 ## update_job_profiles()
-gets the list of jobids which don't yet have a corresponding profile and queries the job profile pages, then uses BeautifulSoup _bs4_ and built-in string methods to parse the html source code and extract the 5 structured fields and the description section. At the end stores the results into sqlite table 'profile'. Includes an exception handler for each profile query (rather than perform the operation in bulk using list comprehension, etc..).
+gets the list of jobids which don't yet have a corresponding profile and queries the job profile pages, then for each jobid calls _get_profileRecord()_ to extract the 5 structured fields and the description section. At the end stores the results into sqlite table 'profile'. Includes an exception handler for each profile query (rather than perform the operation in bulk using list comprehension, etc..).
 
 ```
 def update_job_profiles(limit=200):
@@ -115,6 +116,9 @@ Store the results into sqlite table 'profile'
     ...
     update_db(profiles)
 ```
+
+## get_profileRecord()
+creates a profile record as {} dictionary from a jobid and urlid by extracting the 5 structured fields and the description section from the html page. Uses package _bs4_ BeautifulSoup to navigate the nested tree of the html source code using __Soup__ and __Tag__ objects. The fields are extracted one-by-one using built-in string methods to parse the contents from the __Tag__ elements.
 
 ## update_db()
 updates the sqlite table 'profile' from the local copy _profiles_. Performs the database operations to compare rows and drop duplicates in pandas (instead of using the sqlite db to perform these operations).
