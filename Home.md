@@ -2,8 +2,18 @@ Welcome to the jobsearch wiki!
 
 This is a Python package to automate job search 
 	
-The purpose of this note is to provide information about the available job postings in Singapore. The first part of the exercise will be to use a web scraping technique using python and Singapore MyCareerFutures online job portal, which, unlike many other job boards, has salary information, and also has the nice feature of low latency of search results and a relatively easy web interface. URL link : [MyCareerFuture SG](https://www.mycareersfuture.sg/)
+The purpose of this note is to provide information about the available job postings in Singapore. The first part of the exercise will be to use a web scraping technique using python and Singapore MyCareerFutures online job portal, which, unlike many other job boards, has salary information, and also has the nice feature of low latency of search results and a relatively easy web interface. URL link : [MyCareerFuture SG](https://www.mycareersfuture.sg/). The package uses a custom Python class **JobSearchWebsite** which is able to run the reports using __selenium__ Chrome webdriver, __bs4__ BeautifulSoup to navigate the source html code and __nltk__ package for analysis of unstructured text data. It also interfaces with sqlite using __sqlalchemy__ and interfaces with __Google Spreadsheet API__ to create an easy-to-use user interface for interacting with the report output.
 
-The package uses a custom Python class **JobSearchWebsite** which is able to run the following reports
-1. job search report:   screening of # of jobs for a given search criteria such as salary level and keyword/job category
-2. [job card report](https://github.com/taylorhickem/jobsearch/wiki/job-card-report)     report of job openings from a query with select information fields (salary, posted date, ..) 
+The primary user interface is the _report_ module. To get started go to [report.py](https://github.com/taylorhickem/jobsearch/wiki/report.py) to see how to access the package reports and processes.  The user can access the package either in python environment or from the command line. 
+
+## example : run report from cmd line
+fetch new job openings, screen and update to gsheet
+
+```
+   \jobsearch>python report.py update_jobs_report
+```
+
+## reports
+1. [update_jobs_report()](https://github.com/taylorhickem/jobsearch/wiki/update_jobs_report()) : no arguments, pulls new job openings from MyCareerFutures website, stores them in the db and then runs screen_jobs() to filter relevant jobs and updates results to gsheet
+2. [screen_jobs()](https://github.com/taylorhickem/jobsearch/wiki/screen_jobs()) : no arguments, analyzes the jobs in the db, assigns a match score, filters by best match, most recent jobs and updates the screened jobs to the gsheet
+3. update_job_profiles()[https://github.com/taylorhickem/jobsearch/wiki/mcf_profile.py#update_job_profiles] : [limit = max number of records to query], extracts structured fields and description from the job profile url and stores the records to the db
