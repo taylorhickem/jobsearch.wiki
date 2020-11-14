@@ -2,9 +2,9 @@
 This module is intended to be the primary user interface to access the standard processes and reports for the package. If any of the modules functions are accessed directly they may or may not work as expected, but anything that is called from reports is expected to work reliably and predictably. Below is a list of the supported processes.
 
 ## processes
-* [update_jobs_report()](https://github.com/taylorhickem/jobsearch/wiki/update_jobs_report()) : no arguments, pulls new job openings from MyCareerFutures website, stores them in the db and then runs _screen_jobs()_ to filter relevant jobs and updates results to gsheet
-* [screen_jobs()](https://github.com/taylorhickem/jobsearch/wiki/screen_jobs()) : no arguments, analyzes the jobs in the db, assigns a match score, filters by best match, most recent jobs and updates the screened jobs to the gsheet
-* [update_job_profiles()](https://github.com/taylorhickem/jobsearch/wiki/mcf_profile.py#update_job_profiles) : [_limit_ = max number of records to query], extracts structured fields and description from the job profile url and stores the records to the db
+* [update_jobs_report()](https://github.com/taylorhickem/jobsearch/wiki/report.py#update_jobs_report) : no arguments, pulls new job openings from MyCareerFutures website, stores them in the db and then runs _screen_jobs()_ to filter relevant jobs and updates results to gsheet
+* [screen_jobs()](https://github.com/taylorhickem/jobsearch/wiki/report.py#screen_jobs) : no arguments, analyzes the jobs in the db, assigns a match score, filters by best match, most recent jobs and updates the screened jobs to the gsheet
+* [update_job_profiles()](https://github.com/taylorhickem/jobsearch/wiki/report.py#update_job_profiles) : [_limit_ = max number of records to query], extracts structured fields and description from the job profile url and stores the records to the db
 
 ## using the module
 ### from cmd line
