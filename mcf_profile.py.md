@@ -96,7 +96,7 @@ def profile_url(urlid,mainURL=None):
 ```
 
 ## update_job_profiles()
-gets the list of jobids which don't yet have a corresponding profile and queries the job profile pages, then for each jobid calls _get_profileRecord()_ to extract the 5 structured fields and the description section. At the end stores the results into sqlite table 'profile'. Includes an exception handler for each profile query (rather than perform the operation in bulk using list comprehension, etc..).
+gets the list of jobids which don't yet have a corresponding profile and queries the job profile pages, then for each jobid calls [get_profileRecord()](https://github.com/taylorhickem/jobsearch/wiki/.get_profileRecord()) to extract the 5 structured fields and the description section. At the end stores the results into sqlite table 'profile'. Includes an exception handler for each profile query (rather than perform the operation in bulk using list comprehension, etc..).
 
 ```
 def update_job_profiles(limit=200):
