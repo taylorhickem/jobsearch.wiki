@@ -13,6 +13,8 @@ fetch new job openings, screen and update to gsheet
    \jobsearch>python report.py update_jobs_report
 ```
 
+if successful, if you follow the link to the google spreadsheet you should see it updated with a fresh set of screened job openings based on your customized tag scoring criteria.
+
 ## reports
 1. [update_jobs_report()](https://github.com/taylorhickem/jobsearch/wiki/update_jobs_report()) : no arguments, pulls new job openings from MyCareerFutures website, stores them in the db and then runs screen_jobs() to filter relevant jobs and updates results to gsheet
 2. [screen_jobs()](https://github.com/taylorhickem/jobsearch/wiki/screen_jobs()) : no arguments, analyzes the jobs in the db, assigns a match score, filters by best match, most recent jobs and updates the screened jobs to the gsheet
