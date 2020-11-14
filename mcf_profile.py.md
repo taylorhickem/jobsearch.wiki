@@ -118,7 +118,7 @@ Store the results into sqlite table 'profile'
 ```
 
 ## get_profileRecord()
-creates a profile record as {} dictionary from a jobid and urlid by extracting the 5 structured fields and the description section from the html page. Uses package _bs4_ BeautifulSoup to navigate the nested tree of the html source code using __Soup__ and __Tag__ objects. The fields are extracted one-by-one using built-in string methods to parse the contents from the __Tag__ elements.
+creates a profile record as {} dictionary from a _jobid_ and _urlid_ by extracting the 5 structured fields and the description section from the html page. Uses package _bs4_ BeautifulSoup to navigate the nested tree of the html source code using BeautifulSoup __Tag__ objects. The fields are extracted one-by-one using built-in string methods to parse the contents from the __Tag__ elements.
 
 ## update_db()
 updates the sqlite table 'profile' from the local copy _profiles_. Performs the database operations to compare rows and drop duplicates in pandas (instead of using the sqlite db to perform these operations).
