@@ -16,4 +16,4 @@ fetch new job openings, screen and update to gsheet
 ## reports
 1. [update_jobs_report()](https://github.com/taylorhickem/jobsearch/wiki/update_jobs_report()) : no arguments, pulls new job openings from MyCareerFutures website, stores them in the db and then runs screen_jobs() to filter relevant jobs and updates results to gsheet
 2. [screen_jobs()](https://github.com/taylorhickem/jobsearch/wiki/screen_jobs()) : no arguments, analyzes the jobs in the db, assigns a match score, filters by best match, most recent jobs and updates the screened jobs to the gsheet
-3. update_job_profiles()[https://github.com/taylorhickem/jobsearch/wiki/mcf_profile.py#update_job_profiles] : [limit = max number of records to query], extracts structured fields and description from the job profile url and stores the records to the db
+3. [update_job_profiles()](https://github.com/taylorhickem/jobsearch/wiki/mcf_profile.py#update_job_profiles) : [limit = max number of records to query], extracts structured fields and description from the job profile url and stores the records to the db
