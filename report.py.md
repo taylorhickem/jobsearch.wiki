@@ -48,7 +48,7 @@ fetch new job openings, screen and update to gsheet
 ```
 
 ## screen_jobs()
-screens jobs based on matching keyword tags. This process does not make a fetch call to MyCareerFutures website and only performs operations on the database and pushes to gsheet, so it can be re-run over and over and process a large number of job records relatively quickly. The process is divided into two general steps - scoring and filtering. See [screen_jobs()](https://github.com/taylorhickem/jobsearch/wiki/screen_jobs()) for more details.
+screens jobs based on matching keyword tags. This process does not make a fetch call to MyCareerFutures website and only performs operations on the database and pushes to gsheet, so it can be re-run over and over and process a large number of job records relatively quickly. The process is divided into two general steps - scoring and filtering. See [match.screen_jobs()](https://github.com/taylorhickem/jobsearch/wiki/screen_jobs()) for more details.
 
 ### from cmd line
 screen job openings and update to gsheet
@@ -71,7 +71,7 @@ def screen_jobs():
 ```
 
 ## update_job_profiles()
-Gets the list of jobids which don't yet have a corresponding profile and queries the job profile pages, then for each jobid calls get_profileRecord() to extract the 5 structured fields and the description section. At the end stores the results into sqlite table 'profile'. see [update_job_profiles()](https://github.com/taylorhickem/jobsearch/wiki/mcf_profile.py#update_job_profiles) for more details.
+Gets the list of jobids which don't yet have a corresponding profile and queries the job profile pages, then for each jobid calls get_profileRecord() to extract the 5 structured fields and the description section. At the end stores the results into sqlite table 'profile'. see [mcf_profile.update_job_profiles()](https://github.com/taylorhickem/jobsearch/wiki/mcf_profile.py#update_job_profiles) for more details.
 
 ### from cmd line
 run update for the 20 most recent jobs which don't yet have a profile
