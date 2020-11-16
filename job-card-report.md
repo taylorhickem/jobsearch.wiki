@@ -15,7 +15,7 @@ the feature is performed through combination of several new functions in the cla
 
 class : JobSearchWebsite
 new functions :
-1. [.update_jobRecords()](https://github.com/taylorhickem/jobsearch/wiki/update_jobRecords())          creates a csv report of job openings
+1. [.update_jobRecords()](https://github.com/taylorhickem/jobsearch/wiki/.update_jobRecords())          creates a csv report of job openings
 2. [.jobRecords_query()](https://github.com/taylorhickem/jobsearch/wiki/.jobRecords_query())            returns a pandas DataFrame of jobs from query parameters - salary, search keyword
 3. [.get_jobRecords_fromcard()](https://github.com/taylorhickem/jobsearch/wiki/.get_jobRecord_fromcard()) returns a dictionary of job card fields from a jobcard BeautifulSoup **Tag** object
  
