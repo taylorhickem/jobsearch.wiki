@@ -21,7 +21,7 @@ new functions :
  
 ###  [.update_jobRecords()](https://github.com/taylorhickem/jobsearch/wiki/update_jobRecords())
 
-The report is created through repeated query calls to .jobRecords_query() in a loop for different salary and search keywords _cat_. Each of these queries is appended cumulatively so that all of the records are collected into one **DataFrame** _jobs_. Duplicates are dropped on the key _jobid_ and _jobs_ is exported to csv.
+The report is created through repeated query calls to .jobRecords_query() in a loop for different salary and search keywords _search_. Each of these queries is appended cumulatively so that all of the records are collected into one **DataFrame** _jobs_. Duplicates are dropped on the key _jobid_ and _jobs_ is exported to csv.
 
 ###  [.jobRecords_query()](https://github.com/taylorhickem/jobsearch/wiki/.jobRecords_query())
 
