@@ -39,7 +39,7 @@ import pandas as pd
 * jobsite : a __JobSearchWebsite__ object
 
 ## update_jobs_report()
-Fetches new job openings from MyCareerFutures website based on search criteria, stores into sqlite db and pushes to gsheet. Also runs _screen_jobs()_ to filter down likely matches. Search criteria = salaryLevels and categories. The search criteria are hard-coded in the update_jobs_report() script.  See [update_jobs_report()](https://github.com/taylorhickem/jobsearch/wiki/update_jobs_report()) for more details
+Fetches new job openings from MyCareerFutures website based on search criteria, stores into sqlite db and pushes to gsheet. Also runs _screen_jobs()_ to filter down likely matches. Search criteria = salaryLevels and categories. The search criteria are hard-coded in the update_jobs_report() script.  See [update_jobs_report()](https://github.com/taylorhickem/jobsearch/wiki/.update_jobs_report()) for more details
 
 ### from cmd line
 fetch new job openings, screen and update to gsheet
