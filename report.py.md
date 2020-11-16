@@ -48,7 +48,7 @@ fetch new job openings, screen and update to gsheet
 ```
 
 ## screen_jobs()
-screens jobs based on matching keyword tags. This process does not make a fetch call to MyCareerFutures website and only performs operations on the database and pushes to gsheet, so it can be re-run over and over and process a large number of job records relatively quickly. The process is divided into two general steps - scoring and filtering. See [match.screen_jobs()](https://github.com/taylorhickem/jobsearch/wiki/screen_jobs()) for more details.
+screens jobs based on matching keyword tags. This process does not make a fetch call to MyCareerFutures website and only performs operations on the database and pushes to gsheet, so it can be re-run over and over and process a large number of job records relatively quickly. The process is divided into two general steps - scoring and filtering. See [match.screen_jobs()](https://github.com/taylorhickem/jobsearch/wiki/.screen_jobs()) for more details.
 
 ### from cmd line
 screen job openings and update to gsheet
