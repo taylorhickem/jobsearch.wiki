@@ -61,9 +61,7 @@ and then added to the local dictionary _tag_tbls_
 1. [.add_clean_deranked_titles()](https://github.com/taylorhickem/jobsearch/wiki/text.py/#add_clean_deranked_titles)
 2. [.get_new_bigrams()](https://github.com/taylorhickem/jobsearch/wiki/text.py/#get_new_bigrams)
 3. [.get_bigram_matrix()](https://github.com/taylorhickem/jobsearch/wiki/text.py/#get_bigram_matrix)
-4. [.cleanup()](https://github.com/taylorhickem/jobsearch/wiki/text.py/#add_cleanup)
-5. [.remove_ampersand()](https://github.com/taylorhickem/jobsearch/wiki/text.py/#remove_ampersand)
-6. [.push_tag_gsheet_to_sql()](https://github.com/taylorhickem/jobsearch/wiki/text.py/#push_tag_gsheet_to_sql)
+4. [.push_tag_gsheet_to_sql()](https://github.com/taylorhickem/jobsearch/wiki/text.py/#push_tag_gsheet_to_sql)
 
 ### .add_clean_deranked_titles()
 adds two new fields _deranked_title_ and _clean_title_ to the profiles table from the field _position_title_ by first clean-up and removing junk to create _clean_title_ and then to remove rank words to create _deranked_title_ from _clean_title_. See [.add_clean_deranked_titles()](https://github.com/taylorhickem/jobsearch/wiki/.add_clean_deranked_titles()) for details.
@@ -110,33 +108,6 @@ def get_bigram_matrix(titles):
     return (feature_names, X_v)
 ```
 
-### .cleanup()
-Produces new field ‘clean title’ from raw field ‘position_title’ first by dropping all non-alphabet charcters (punctuation, numbers..) change to all lower case and trimming extra padding
-
-```
-def cleanup(strValue):
-    # keep only alphabet characters
-    letterStr = re.sub('[^a-zA-Z ]+','',strValue)
-    # lower case only
-    lowerStr = letterStr.lower()
-    # remove ampersand &
-    noamp = remove_ampersand(lowerStr)
-    # remove extra spaces on ends (not inbetween)
-    trimmed = noamp.strip()
-    return trimmed
-```
-### .remove_ampersand()
-removes the ampersand symbol & and the residual 'amp' that results from the conversion process and replaces it with 'and'. Special cases of known acronyms are manually converted M&E (mechanical and electrical), R&D (research and development) and O&G (oil and gas)
-
-```
-def remove_ampersand(strValue):
-    strValue = strValue.replace('mampe','me') #mechanical and electrical
-    strValue = strValue.replace('rampd','rd') #research and development
-    strValue = strValue.replace('oampg','og') #oil and gas
-    strValue = strValue = re.sub(' (amp)|(amp) ',' and ',strValue)
-    trimmed = strValue.strip()
-    return trimmed
-```
 ### .push_tag_gsheet_to_sql()
 synchronizes the gsheet and the sql tag libraries by pushing the gsheet version to the sql tables
 
