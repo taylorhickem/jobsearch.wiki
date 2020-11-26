@@ -21,21 +21,49 @@ import json
 * inspector : sqlAlchemy __Inspector__ for getting database schema information
 * sources : a dictionary of sources with 2 fields {'name:, 'url'}
 * SQL_DB_NAME : str name of the sqlite database 'sqlite:///jobs.db'
+* table_names : list [] of names of tables available in the sqlite database
 * NUMERIC_TYPES : list [] defining numeric data types ['int','float']
 * [config](https://github.com/taylorhickem/jobsearch/wiki/config) dictionaries : CONFIG_FILES, GSHEET_CONFIG
 
-### load()
-loads the sqlite engine from file by calling _create_engine_
-```
-   engine = create_engine(SQL_DB_NAME, echo=False)
-```
-## methods
-* load()
-* setup()
-* get_jobs()
-* add_jobs()
-* get_sources()
+## .load()
+Loads the sqlite engine, gsheet engine and config files using [load_config_files()](https://github.com/taylorhickem/jobsearch/wiki/config#load_config_files)
 
+```
+def load(loadsheet=True):
+    global engine, SQL_DB_NAME, table_names
+    load_config_files()
+    ...
+```
+checks if engine already exists before calling _create_engine_
+```
+    if engine is None:
+        engine = create_engine(SQL_DB_NAME, echo=False)
+        load_inspector()
+    ...
+```
+loads the gsheet engine [.load_gsheet()](https://github.com/taylorhickem/jobsearch/wiki/database.py/#load_gsheet) and re-runs [.update_config()](https://github.com/taylorhickem/jobsearch/wiki/config#update_config) to sync the json config files
+```
+    ...
+    if loadsheet:
+        load_gsheet()
+        update_config()
+```
+### .load_gsheet()
+creates an instance of the the class __SheetsEngine__ from the API wrapper module _gsheet.api_
+```
+def load_gsheet():
+    global gs_engine
+    if gs_engine is None:
+        gs_engine = gs.SheetsEngine()
+```
+### .load_inspector()
+creates an instance of sqlAlchemy class __Inspector__ and uses it to set the names of the tables in the sqlite database to variable _table_names_
+```
+def load_inspector():
+    global inspector, table_names
+    inspector = Inspector.from_engine(engine)
+    table_names = inspector.get_table_names()
+```
 
 ### setup()
 initializes the database for first time setup
@@ -49,26 +77,87 @@ adds the sources from the dictionary and adds jobs from csv file
     add_jobs(jobs,append=False)
 ```
 
-### get_jobs()
-returns the job table
+## methods
+1. [.get_table()](https://github.com/taylorhickem/jobsearch/wiki/database.py/#get_table)       gets an sql table as a pandas __DataFrame__
+2. [.update_table()](https://github.com/taylorhickem/jobsearch/wiki/database.py/#update_table)    writes a pandas __DataFrame__ object to an sql table
+3. [.table_exists()](https://github.com/taylorhickem/jobsearch/wiki/database.py/#table_exists)    checks if an sql table exists
+4. [.get_sheet()](https://github.com/taylorhickem/jobsearch/wiki/database.py/#get_sheet)       gets a range from the gsheet as a pandas __DataFrame__
+5. [.post_to_gsheet()](https://github.com/taylorhickem/jobsearch/wiki/.post_jobs_to_gsheet()#post_to_gsheet)  writes a pandas __DataFrame__ object to a range in the gsheet
+6. [.get_jobs()](https://github.com/taylorhickem/jobsearch/wiki/database.py/#get_jobs)        gets the table of jobs as a pandas __DataFrame__
+
+### .get_table()
+gets an sql table as a pandas __DataFrame__ from input _tableName_. checks if the table exists using [.table_exists()](https://github.com/taylorhickem/jobsearch/wiki/database.py/#table_exists) and if so then gets the table using pandas method _read_sql_table()_, otherwise returns a null
+
 ```
-    jobs = pd.read_sql_table('job',con=engine)
+def get_table(tableName):
+    if table_exists(tableName):
+        tbl = pd.read_sql_table(tableName,con=engine)
+    else:
+        tbl = None
+    return tbl
 ```
 
-### add_jobs()
-input is a pandas dataframe of job records. Takes job records and updates the database.
-takes optional parameter _append_ (True/False) to either replace or append new records
+### .update_table()
+writes a pandas __DataFrame__ object _tbl_ to an sql table using the pandas method _.to_sql()_. Optional parameter _append_ provides option of force overwrite or update with new records.
+
 ```
+def update_table(tbl,tblname,append=True):
+    global engine
     if append:
         ifex = 'append'
     else:
         ifex = 'replace'
-    jobs.to_sql('job', con=engine, if_exists=ifex, index=False)
+    tbl.to_sql(tblname, con=engine, if_exists=ifex, index=False)
+```
+### .table_exists()
+checks if the table _tableName_ is in the list _table_names_. If _inspector_ is not already loaded then it loads it.
+
+```
+def table_exists(tableName):
+    global inspector, table_names
+    load_inspector()
+    return tableName in table_names
 ```
 
-### get_sources()
-returns the source table
+### .get_sheet()
+Gets a range with id _rnge_code_ from the gsheet as a pandas __DataFrame__ using __SheetsEngine__ method _.get_rangevalues()_.
+
+uses local [GSHEET_CONFIG](https://github.com/taylorhickem/jobsearch/wiki/config#gsheet_configjson) dictionary to get the _wkbid_ and _rng_config_ data from the _range_code_.
 ```
-   s = pd.read_sql_table('source',con=engine)
+    ...
+    wkbid = GSHEET_CONFIG['wkbid']
+    rng_config = GSHEET_CONFIG[rng_code]
+    rngid = rng_config['data']; hdrid = rng_config['header']
+```
+uses __SheetsEngine__ method _.get_rangevalues()_ to get _valueList_ as a 2D string array and _header_ as a 1D array on the 1st row to define the column names. Then creates a pandas __DataFrame__ from _valueList_ and _header_.
+```
+def get_sheet(rng_code):
+    ...
+    valueList = gs_engine.get_rangevalues(wkbid,rngid)
+    header = gs_engine.get_rangevalues(wkbid,hdrid)[0]
+    rng = pd.DataFrame(valueList, columns=header)
+    ...
+    return rng
+```
+converts types using the optional _data_types_ {} dictionary in the table config dictionary.  Each entry in the dictionary has the name of the field _field_ and _typeId_ the name of the data type (ex 'int', 'float'). Where the data type is numeric, it is first converted using pandas _.to_numeric()_ in order to avoid an error if there is a comma. 
+```
+   ...
+    if 'data_types' in rng_config:
+        data_types = rng_config['data_types']
+        for field in data_types:
+            typeId = data_types[field]
+            if not typeId in ['str','date']:
+                if typeId in NUMERIC_TYPES:
+                    #to deal with conversion from '' to nan
+                    rng[field] = pd.to_numeric(rng[field]).astype(typeId)
+                else:
+                    rng[field] = rng[field].astype(typeId)
+    return rng
+```
+
+### .get_jobs()
+returns the job table
+```
+    jobs = pd.read_sql_table('job',con=engine)
 ```
 
