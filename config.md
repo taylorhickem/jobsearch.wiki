@@ -10,8 +10,8 @@ import json
 ```
 
 ## files
-1. search : [search_config.json](https://github.com/taylorhickem/jobsearch/wiki/config#search_config.json)
-2. gsheet : [gsheet_config.json](https://github.com/taylorhickem/jobsearch/wiki/config#gsheet_config.json)
+1. search : [search_config.json](https://github.com/taylorhickem/jobsearch/wiki/config#search_configjson)
+2. gsheet : [gsheet_config.json](https://github.com/taylorhickem/jobsearch/wiki/config#gsheet_configjson)
 
 ## static variables
 1. [CONFIG_FILES](https://github.com/taylorhickem/jobsearch/wiki/config#config_files): dictionary {} the json data and filename
