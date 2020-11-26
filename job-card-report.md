@@ -10,8 +10,8 @@ This feature performs several overall steps.
 5. run multiple queries for different search keywords and export to csv
 6. return output as a pandas DataFrame and export to csv
 
-## new functions
-the feature is performed through combination of several new functions in the class **JobSearchWebsite**
+## functions
+the feature is performed through combination of several functions in the class **JobSearchWebsite**
 
 class : JobSearchWebsite
 new functions :
