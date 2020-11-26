@@ -8,14 +8,14 @@ This feature performs several overall steps.
 3. Parse the desired fields
 4. Page through multiple pages of job cards in a single query
 5. run multiple queries for different search keywords and export to csv
-6. return output as a pandas DataFrame and export to csv
+6. return output as a pandas DataFrame, update the sqlite database and export to csv
 
 ## functions
 the feature is performed through combination of several functions in the class **JobSearchWebsite**
 
 class : JobSearchWebsite
 new functions :
-1. [.update_jobRecords()](https://github.com/taylorhickem/jobsearch/wiki/.update_jobRecords())          creates a csv report of job openings
+1. [.update_jobRecords()](https://github.com/taylorhickem/jobsearch/wiki/.update_jobRecords())          update the sqlite database
 2. [.jobRecords_query()](https://github.com/taylorhickem/jobsearch/wiki/.jobRecords_query())            returns a pandas DataFrame of jobs from query parameters - salary, search keyword
 3. [.get_jobRecords_fromcard()](https://github.com/taylorhickem/jobsearch/wiki/.get_jobRecord_fromcard()) returns a dictionary of job card fields from a jobcard BeautifulSoup **Tag** object
  
