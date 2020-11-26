@@ -1,158 +1,151 @@
 ## description
 module for text analysis of job profile information.
 
-## private variables
-* jobs {} dictionary that includes two pandas DataFrames 
-      (1) 'data' : input list of jobs
-      (2) 'titles' : list of jobs with new fields added
-* tags DataFrame of pre-defined keyword tags with their properties
-* score_key {} nested dictionary version of tags for easy reference of score for a (tag type, tag label) pair
+## dependencies
+```
+import ssl
+import re
+from nltk.corpus import stopwords
+import string
+import pandas as pd
+import numpy as np
+import database as db
+```
 
-## reports
-* job title report : cleans up position title, extracts keyword tags and scores the title from the tags
+## static variables
+* tag_sheets {} dictionary of tag libraries as pandas __DataFrame__ from tabs in gsheet
+* tag_tbls {} dictionary of tag libraries as pandas __DataFrame__ from tables in sqlite database
+
+## load()
+loads the module [database.py](https://github.com/taylorhickem/jobsearch/wiki/database.py) _db_ and then loads the tags from the gsheet and sql.
+
+### .load_tags_gsheet()
+uses the [database.py](https://github.com/taylorhickem/jobsearch/wiki/database.py) method _.get_sheet()_ to load the ranges from tabs in the gsheet for user-defined tag libraries = ['title', 'junk', 'rank', 'industries']
+
+each of the tag libraries is loaded to a pandas __DataFrame__ 
+```
+def load_tags_gsheet():
+    ...
+    title_tags = db.get_sheet('title_tags')
+    ...
+```
+and then added to the local dictionary _tag_sheets_
+```
+    ...
+    tag_sheets = {'title':{'data':title_tags,
+                           'name':'title_tags'},
+                  ...
+                  }
+```
+
+### load_tags_sql()
+uses the [database.py](https://github.com/taylorhickem/jobsearch/wiki/database.py) method _.get_table()_ to load tables from the sqlite database for user-defined tag libraries = ['title', 'junk', 'rank', 'ic']
+
+each of the tag libraries is loaded to a pandas __DataFrame__ 
+```
+def load_tags_sql():
+    ...
+    title_tbl = db.get_table('title_tag')
+    ...
+```
+and then added to the local dictionary _tag_tbls_
+```
+    ...
+    tag_tbls = {'title':{'data':title_tbl,
+                         'name':'title_tag'},
+                  ...
+                }
+```
 
 ## functions
+1. [.add_clean_deranked_titles()](https://github.com/taylorhickem/jobsearch/wiki/text.py/#add_clean_deranked_titles)
+2. [.get_new_bigrams()](https://github.com/taylorhickem/jobsearch/wiki/text.py/#get_new_bigrams)
+3. [.get_bigram_matrix()](https://github.com/taylorhickem/jobsearch/wiki/text.py/#get_bigram_matrix)
+4. [.cleanup()](https://github.com/taylorhickem/jobsearch/wiki/text.py/#add_cleanup)
+5. [.remove_ampersand()](https://github.com/taylorhickem/jobsearch/wiki/text.py/#remove_ampersand)
+6. [.push_tag_gsheet_to_sql()](https://github.com/taylorhickem/jobsearch/wiki/text.py/#push_tag_gsheet_to_sql)
 
-### load_jobs()
-Loads the jobs table, if none passed then loads from csv
+### .add_clean_deranked_titles()
+adds two new fields _deranked_title_ and _clean_title_ to the profiles table from the field _position_title_ by first clean-up and removing junk to create _clean_title_ and then to remove rank words to create _deranked_title_ from _clean_title_. See [.add_clean_deranked_titles()](https://github.com/taylorhickem/jobsearch/wiki/.add_clean_deranked_titles()) for details.
 
-### load_tags()
-Loads the tags table, must pass as a DataFrame. Creates score_key
+### .get_new_bigrams()
+Generates a table of _bigrams_, a pandas __DataFrame__ from a table of job profiles _profiles_ using scikit-learn class __CountVectorizer__
 
-### run_jobtitle_report()
-Runs cleanup_job_titles() and extract_classify_titles() and exports 'titles' to csv
+First a new field is added _deranked_title_ by cleaning up the _position_title_ from the _profiles_ table using [.add_clean_deranked_titles()](https://github.com/taylorhickem/jobsearch/wiki/text.py/#add_clean_deranked_titles)
+```
+def get_new_bigrams(profiles,export=False):
+    profiles = add_clean_deranked_titles(profiles)
+    ...
+    return bigrams
+```
+The list of bigrams _features_names_ and the feature matrix _X_v_ are generated from the _profiles.deranked_title_ field using [.get_bigram_matrix()](https://github.com/taylorhickem/jobsearch/wiki/text.py/#get_bigram_matrix)
+```
+    ...
+    feature_names, X_v = get_bigram_matrix(profiles.deranked_title)
+    ...
+```
+the _X_v_ feature matrix is used to get the count frequency and store into _feature_counts_.  The _bigrams_ table is created as a __DataFrame__ with two fields : 'feature_names' and 'feature_counts'. The table is sorted by count frequency with the largest occuring tags at the top.
+```
+    ...
+    feature_counts = [np.sum(X_v[:, x]) / len(profiles) for x in range(len(feature_names))]
+    bigrams = pd.DataFrame({'tag': feature_names, 'count': feature_counts})
+    bigrams.sort_values('count', ascending=False, inplace=True)
+```
+At the end there is an option to export to csv for manual review. The tags are not automatically updated to the ghsheet and if no further action is taken there are no net changes to the application.
+```
+    ...
+    if export:
+        bigrams.to_csv('bigrams.csv',index=False)
+    return bigrams
+```
 
-### cleanup_job_titles()
-Cleans up title by using DataFrame.apply() and custom function cleanup(). ‘clean title’ result is added to ‘titles’ table
-
-code
+### .get_bigram_matrix()
+Uses scikit-learn __CountVectorizer__ to generate a sparse bigram matrix _X_v_ and a list of the bigrams in _feature_names_. _X_v_ is an NxM sparse matrix with N string rows corresponding to _titles_ and M columns of the bigrams and each cell _i,j_ is the count of the number of occurrences of bigram _j_ for string _i_.  
 
 ```
-    titledata = pd.DataFrame({'clean title': jobs['data'].apply(
-        lambda x: cleanup(x['position_title']), axis=1),
-        'jobid':jobs['data']['jobid'],
-        'posted_date':jobs['data']['posted_date'],
-        'salaryHigh':jobs['data']['salaryHigh']})
-    jobs['titles'] = titledata
+def get_bigram_matrix(titles):
+    vect = CountVectorizer(min_df=5, ngram_range=(2, 2), analyzer='word').fit(titles)
+    feature_names = np.array(vect.get_feature_names())
+    X_v = vect.transform(titles)
+    return (feature_names, X_v)
 ```
 
-### cleanup()
-Produces new field ‘clean title’ from raw field ‘position_title’ first by dropping parenthesis [ ( using drop_paren() all lower case, trimming extra padding, and removing punctuation
-
-code
+### .cleanup()
+Produces new field ‘clean title’ from raw field ‘position_title’ first by dropping all non-alphabet charcters (punctuation, numbers..) change to all lower case and trimming extra padding
 
 ```
 def cleanup(strValue):
-    noparen = drop_paren(strValue,'(')
-    noparen = drop_paren(noparen,'[')
-    trimmed = noparen.strip()
-    cleanStr = trimmed.lower()
-    puncTags = list(string.punctuation)
-    for tag in puncTags:
-        cleanStr = cleanStr.replace(tag,'')
-    return cleanStr
+    # keep only alphabet characters
+    letterStr = re.sub('[^a-zA-Z ]+','',strValue)
+    # lower case only
+    lowerStr = letterStr.lower()
+    # remove ampersand &
+    noamp = remove_ampersand(lowerStr)
+    # remove extra spaces on ends (not inbetween)
+    trimmed = noamp.strip()
+    return trimmed
 ```
-
-### drop_paren()
-drops parenthesis using regular expression
-
-code
+### .remove_ampersand()
+removes the ampersand symbol & and the residual 'amp' that results from the conversion process and replaces it with 'and'. Special cases of known acronyms are manually converted M&E (mechanical and electrical), R&D (research and development) and O&G (oil and gas)
 
 ```
-def drop_paren(strValue,parentag='('):
-    noparen = strValue
-    retag = r''
-    if parentag == '(':
-        retag = r'\(([^\)]+)\)'
-    elif parentag == '[':
-        retag = r'\[(.*?)\]'
-    parentk = re.search(retag,strValue)
-    if not parentk is None:
-        parentk = parentk[0]
-        noparen = strValue.replace(parentk,'')
-    return noparen
+def remove_ampersand(strValue):
+    strValue = strValue.replace('mampe','me') #mechanical and electrical
+    strValue = strValue.replace('rampd','rd') #research and development
+    strValue = strValue.replace('oampg','og') #oil and gas
+    strValue = strValue = re.sub(' (amp)|(amp) ',' and ',strValue)
+    trimmed = strValue.strip()
+    return trimmed
 ```
-
-### extract_classify_titles()
-Extracts tags as tagHashes and calculates score from ‘clean title. New fields are added to ‘titles’ table for the different tag categories - field, generic, rank, location and also ‘match_score’.  Implements classify_title() using DataFrame.map(function) on field ‘clean title’
-
-code 
+### .push_tag_gsheet_to_sql()
+synchronizes the gsheet and the sql tag libraries by pushing the gsheet version to the sql tables
 
 ```
-def extract_classify_titles():
-    global jobs
-    titledata = jobs['titles']
-    titledata['match_auto'], \
-    titledata['residual'], titledata['generic'], titledata['modifier'], \
-        titledata['field'], titledata['location'], titledata['rank']= \
-        zip(*titledata['clean title'].map(classify_title))
-    jobs['titles'] = titledata.copy()
+def push_tag_gsheets_to_sql(skip=[]):
+    for tag_type in tag_sheets:
+        if not tag_type in skip:
+            db.update_table(tag_sheets[tag_type]['data'],
+                            tag_tbls[tag_type]['name'],append=False)
 ```
 
-### extract_tag_from_title()
-Applies extractTags() recursively for each tag type and returns the shrinking residual, so the order of the tag types matters  
 
-code 
-
-```
-    ...
-    for tagList in [generic_titles, modifiers, fields, locations, ranks]:
-        residual, tagHash = extractTags(residual,tagList)
-        tagHashes.append(tagHash.strip())
-    ...
-```
-
-### extractTags()
-Extracts predefined keywords in ‘tags’ and groups into tag types. When multiple tags are found for the same title and tag type, they are combined with the colon delimiter ‘:’ into a hash ‘tag1:tag2:...’ The residual is the resulting string after extracting all of the tags. The list of tagHashes for each tag type are returned along with the residual
-
-code
-
-```
-    ...
-    extracted = [x.strip() for x in tagList if x in rawStr]
-    residual = rawStr
-    if len(extracted)>0:
-        for tag in extracted:
-            residual = residual.replace(tag,'')
-    if tagsAsHash:
-        hashStr = ':'.join(extracted)
-        return residual, hashStr
-    else:
-        return residual, extracted
-    ...
-```
-
-### classify_title()
-Extracts tags from ‘clean title’ and then scores the title.  Applies extract_tag_from_title() and uses the output tagHashes to score the title using score_title. The residual, extracted tagHashes and score are all returned as a tuple output
-
-code
-
-```
-def classify_title(titleStr):
-    residual, tagHashes = extract_tags_from_title(titleStr)
-    generic = tagHashes[0]; modify = tagHashes[1]; field = tagHashes[2]
-    location = tagHashes[3] ; rank = tagHashes[4]
-    match_score = score_title(dict(zip(['generic','modifier','field','location','rank'],tagHashes)))
-    return match_score, residual.strip(), generic, modify, field, location, rank
-```
-
-### score_title()
-Uses score_key to assign a score based on lookup from the tags table.  For each job title with multiple tag scores, the logic is first if there is ANY reject (-1) then the score is rejected with a -1 assigned, otherwise the score is the sum of the tag scores.
-
-code
-
-```
-    ...
-    def hash_scores(tag_type,tagHash):
-        tags = tagHash.split(':')
-        tag_scores = [None if tg == '' else score_key[tag_type][tg] for tg in tags]
-        return tag_scores
-
-    scores = [s for tt in tagHashes for s in hash_scores(tt,tagHashes[tt])]
-    match_score = None
-    if -1 in scores:
-        match_score = -1
-    else:
-        match_score = sum([0 if x is None else x for x in scores])
-    ...
-```
