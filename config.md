@@ -96,7 +96,7 @@ CONFIG_FILES = {'search':{'filename':'search_config.json',
 ```
 
 ## load_config_files()
-For each of the config files listed in _CONFIG_FILES_, they are loaded using _json.load()_ and stored into the _data_ field for that json in the _CONFIG_FILES_ dictionary.
+For each of the config files listed in [CONFIG_FILES](https://github.com/taylorhickem/jobsearch/wiki/config#config_files) dictionary, they are loaded using _json.load()_ and stored into the _data_ field for that json in to the dictionary.
 
 ```
 def load_config_files():
@@ -108,7 +108,7 @@ def load_config_files():
 ```
 
 ## update_config()
-the search config file is loaded into _CONFIG_FILES_ and then the local json file is updated.
+the search config file is loaded into [CONFIG_FILES](https://github.com/taylorhickem/jobsearch/wiki/config#config_files) and then the local json file is updated.
 
 ```
 def update_config():
