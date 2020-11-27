@@ -1,17 +1,20 @@
 ## description
 module for text analysis of job profile information.
 
-## dependencies
+## external dependencies
 ```
-import ssl
 import re
-from nltk.corpus import stopwords
-import string
-import pandas as pd
 import numpy as np
+import pandas as pd
+from nltk.corpus import stopwords
+from sklearn.feature_extraction.text import CountVectorizer
+```
+## imported modules from this package
+1. [database.py](https://github.com/taylorhickem/jobsearch/wiki/database.py)
+
+```
 import database as db
 ```
-
 ## module variables
 * tag_sheets {} dictionary of tag libraries as pandas __DataFrame__ from tabs in gsheet
 * tag_tbls {} dictionary of tag libraries as pandas __DataFrame__ from tables in sqlite database
