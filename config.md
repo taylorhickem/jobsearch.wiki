@@ -42,6 +42,7 @@ CONFIG_FILES = {'search':{'filename':'search_config.json',
   }, 
   "match": {
     "match_score_min": 0.5
+    "age_weeks": 3
   }
 }
 ```
@@ -156,5 +157,6 @@ the parameters from gsheet are imported as string, so each of the fields is conv
     cfg['search']['salary_min'] = int(cfg['search']['salary_min'])
     cfg['search']['keywords'] = cfg['search']['keywords'].split(', ')
     cfg['match']['match_score_min'] = float(cfg['match']['match_score_min'])
+    cfg['match']['age_weeks'] = int(cfg['match']['age_weeks'])
     return cfg
 ```
