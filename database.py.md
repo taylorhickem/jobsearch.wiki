@@ -15,7 +15,7 @@ import sqlite3
 import gsheet.api as gs #private module wrapper for Google Spreadsheet API
 import json
 ```
-## static variables
+## module variables
 * engine : an sqlAlchemy database engine for jobs.db
 * gs_engine : a __SheetsEngine__ object from a private python module _gsheet.api_ that is a wrapper for Google sheets API
 * inspector : sqlAlchemy __Inspector__ for getting database schema information
