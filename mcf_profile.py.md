@@ -58,7 +58,7 @@ import pandas as pd
 import database as db
 import text
 ```
-## static variables
+## module variables
 * jobsite : a __JobSearchWebsite__ object
 * profiles : pandas __DataFrame__ local copy of the sqlite table 'profile' which contains the profile records
 * mainURL : string for the root url of the MyCareerFutures website
