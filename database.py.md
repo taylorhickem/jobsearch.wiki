@@ -87,6 +87,7 @@ adds the sources from the dictionary and adds jobs from csv file
 4. [.get_sheet()](https://github.com/taylorhickem/jobsearch/wiki/database.py/#get_sheet)       gets a range from the gsheet as a pandas __DataFrame__
 5. [.post_to_gsheet()](https://github.com/taylorhickem/jobsearch/wiki/.post_jobs_to_gsheet()#post_to_gsheet)  writes a pandas __DataFrame__ object to a range in the gsheet
 6. [.get_jobs()](https://github.com/taylorhickem/jobsearch/wiki/database.py/#get_jobs)        gets the table of jobs as a pandas __DataFrame__
+7. [.update_match()](https://github.com/taylorhickem/jobsearch/wiki/database.py/#update_match) updates the table 'match' with new matches by updating the record field values in-place without row replacement
 
 ### .get_table()
 gets an sql table as a pandas __DataFrame__ from input _tableName_. checks if the table exists using [.table_exists()](https://github.com/taylorhickem/jobsearch/wiki/database.py/#table_exists) and if so then gets the table using pandas method _read_sql_table()_, otherwise returns a null
@@ -163,4 +164,40 @@ returns the job table
 ```
     jobs = pd.read_sql_table('job',con=engine)
 ```
+
+### .update_match()
+updates the table 'match' with new matches by updating the record field values in-place without row replacement. Performs the operations using pandas __DataFrame__ methods rather than the SQL database.
+
+inputs to the method are the new matches _new_matches_ and the existing match table _match_. 
+```
+def update_match(new_matches,update=True):
+    ...
+    match = get_table('match')
+    ...
+```
+both _new_matches_ and _match_ are set with the same index _jobid_
+```
+    ...
+        new_matches.set_index('jobid',inplace=True)
+        match.set_index('jobid',inplace=True)
+    ...
+```
+the records are updated using _.update()_. The method is  more selective than replacing the entire row by using _.append()_ or a sql statement using 'REPLACE'.  the _.update()_ method selectively updates certain fields from the _new_matches_ while preserving values in other fields in _match_ that are not affected by _new_matches_.
+```
+    ...
+        match.update(new_matches)
+    ...
+```
+once finished the jobid is added back as a field using _.reset_index()_
+```
+    ...
+        match.reset_index(inplace=True)
+    ...
+```
+the updated __DataFrame__ is pushed as replacement to the sqlite database
+```
+    ...
+    match.to_sql('match', con=engine, if_exists='replace', index=False)
+```
+
 
