@@ -23,7 +23,7 @@ In the python environment the call is similar to the cmd. There is no need to ca
 * [mcf_profile.py](https://github.com/taylorhickem/jobsearch/wiki/mcf_profile.py)
 * agent.py
 * [database.py](https://github.com/taylorhickem/jobsearch/wiki/database.py)
-* match.py
+* [match.py](https://github.com/taylorhickem/jobsearch/wiki/match.py)
 
 ## imported external modules
 ```
