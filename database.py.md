@@ -5,15 +5,18 @@ This module performs operations on the sql database _jobs.db_, access to the con
 * jobs.db sqlite database
 * [config](https://github.com/taylorhickem/jobsearch/wiki/config) files
 
-## imported modules
+## external dependencies
 ```
+import json
+import pandas as pd
 from sqlalchemy import create_engine
 from sqlalchemy.engine.reflection import Inspector
-import pandas as pd
-import agent
-import sqlite3
 import gsheet.api as gs #private module wrapper for Google Spreadsheet API
-import json
+```
+## imported modules from this package
+1. agent.py
+```
+import agent
 ```
 ## module variables
 * engine : an sqlAlchemy database engine for jobs.db
