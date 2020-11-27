@@ -46,18 +46,24 @@ key = jobid, contains 6 fields, 5 structured and 1 unstructured
 * industry_classification : string shorthand code for the industry type
 * description : human readable text in the role description section under "Roles and Responsibilities"
 
-## imported modules
+## external dependencies
 ```
-from agent import JobSearchWebsite
-import sys
 import time
 import datetime as dt
-import bs4
-import re
 import pandas as pd
-import database as db
-import text
+import bs4
 ```
+
+## imported modules from this package
+1. agent.py
+2. [database.py](https://github.com/taylorhickem/jobsearch/wiki/database.py)
+
+```
+from agent import JobSearchWebsite
+import database as db
+```
+
+
 ## module variables
 * jobsite : a __JobSearchWebsite__ object
 * profiles : pandas __DataFrame__ local copy of the sqlite table 'profile' which contains the profile records
