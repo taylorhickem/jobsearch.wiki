@@ -12,7 +12,7 @@ import numpy as np
 import database as db
 ```
 
-## static variables
+## module variables
 * tag_sheets {} dictionary of tag libraries as pandas __DataFrame__ from tabs in gsheet
 * tag_tbls {} dictionary of tag libraries as pandas __DataFrame__ from tables in sqlite database
 
