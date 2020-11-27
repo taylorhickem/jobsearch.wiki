@@ -35,7 +35,7 @@ import re
 import pandas as pd
 ```
 
-## static variables
+## module variables
 * jobsite : a __JobSearchWebsite__ object
 
 ## update_jobs_report()
