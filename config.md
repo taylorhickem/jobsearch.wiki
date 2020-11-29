@@ -51,7 +51,6 @@ CONFIG_FILES = {'search':{'filename':'search_config.json',
 ```
 {
   "wkbid": ... ,
-  },
   "screened": {
     "data":"screened!A2:M",
     "header":"screened!A1:M1"
