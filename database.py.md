@@ -85,7 +85,7 @@ adds the sources from the dictionary and adds jobs from csv file
 2. [.update_table()](https://github.com/taylorhickem/jobsearch/wiki/database.py/#update_table)    writes a pandas __DataFrame__ object to an sql table
 3. [.table_exists()](https://github.com/taylorhickem/jobsearch/wiki/database.py/#table_exists)    checks if an sql table exists
 4. [.get_sheet()](https://github.com/taylorhickem/jobsearch/wiki/database.py/#get_sheet)       gets a range from the gsheet as a pandas __DataFrame__
-5. [.post_to_gsheet()](https://github.com/taylorhickem/jobsearch/wiki/.post_jobs_to_gsheet()#post_to_gsheet)  writes a pandas __DataFrame__ object to a range in the gsheet
+5. [.post_to_gsheet()](https://github.com/taylorhickem/jobsearch/wiki/.post_to_gsheet())  writes a pandas __DataFrame__ object to a range in the gsheet
 6. [.get_jobs()](https://github.com/taylorhickem/jobsearch/wiki/database.py/#get_jobs)        gets the table of jobs as a pandas __DataFrame__
 7. [.update_match()](https://github.com/taylorhickem/jobsearch/wiki/database.py/#update_match) updates the table 'match' with new matches by updating the record field values in-place without row replacement
 
