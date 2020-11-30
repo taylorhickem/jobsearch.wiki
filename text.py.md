@@ -23,7 +23,7 @@ import database as db
 loads the module [database.py](https://github.com/taylorhickem/jobsearch/wiki/database.py) _db_ and then loads the tags from the gsheet and sql.
 
 ### .load_tags_gsheet()
-uses the [database.py](https://github.com/taylorhickem/jobsearch/wiki/database.py) method _.get_sheet()_ to load the ranges from tabs in the gsheet for user-defined tag libraries = ['title', 'junk', 'rank', 'industries']
+uses the [database.py](https://github.com/taylorhickem/jobsearch/wiki/database.py) method _.get_sheet()_ to load the ranges from tabs in the gsheet for user-defined tag libraries = ['title', 'junk','keep', 'rank', 'industries']
 
 each of the tag libraries is loaded to a pandas __DataFrame__ 
 ```
@@ -42,7 +42,7 @@ and then added to the local dictionary _tag_sheets_
 ```
 
 ### load_tags_sql()
-uses the [database.py](https://github.com/taylorhickem/jobsearch/wiki/database.py) method _.get_table()_ to load tables from the sqlite database for user-defined tag libraries = ['title', 'junk', 'rank', 'ic']
+uses the [database.py](https://github.com/taylorhickem/jobsearch/wiki/database.py) method _.get_table()_ to load tables from the sqlite database for user-defined tag libraries = ['title', 'junk', 'keep', 'rank', 'ic']
 
 each of the tag libraries is loaded to a pandas __DataFrame__ 
 ```
