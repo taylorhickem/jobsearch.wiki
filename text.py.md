@@ -88,7 +88,8 @@ The list of bigrams _features_names_ and the feature matrix _X_v_ are generated 
 the _X_v_ feature matrix is used to get the count frequency and store into _feature_counts_.  The _bigrams_ table is created as a __DataFrame__ with two fields : 'feature_names' and 'feature_counts'. The table is sorted by count frequency with the largest occuring tags at the top.
 ```
     ...
-    feature_counts = [np.sum(X_v[:, x]) / len(profiles) for x in range(len(feature_names))]
+    feature_counts = [np.sum(X_v[:, x]) for x in range(len(feature_names))]
+    feature_counts = [x/np.sum(feature_counts) for x in feature_counts]
     bigrams = pd.DataFrame({'tag': feature_names, 'count': feature_counts})
     bigrams.sort_values('count', ascending=False, inplace=True)
 ```
