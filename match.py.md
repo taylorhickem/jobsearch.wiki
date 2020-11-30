@@ -18,6 +18,7 @@ call _.update_tags()_ to manually review and update the bigrams in the tag libra
 
 ## external dependencies
 ```
+import numpy as np
 import pandas as pd
 import datetime as dt
 ```
