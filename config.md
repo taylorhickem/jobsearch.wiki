@@ -69,6 +69,10 @@ CONFIG_FILES = {'search':{'filename':'search_config.json',
     "data":"junk_tags!A2:A",
     "header":"junk_tags!A1"
   },
+  "keep_tags": {
+    "data":"keep_tags!A2:A",
+    "header":"keep_tags!A1"
+  },
   "rank_tags": {
     "data":"rank_tags!A2:B",
     "header":"rank_tags!A1:B1",
