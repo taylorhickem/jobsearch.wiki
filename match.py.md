@@ -113,17 +113,66 @@ The inputs are the job and tag tables and there are two outputs - an updated sql
 The process is divided into two general steps - scoring and filtering. Scoring cleans up and deranks the title and extract bigram tags, calculates _match_auto_ from the clean,deranked title from the extracted tags and the role rank : _salary_pct_.  The screened table filters based on the match score and current applications based on number of weeks from today to the posted_date. see [.screen_jobs()](https://github.com/taylorhickem/jobsearch/wiki/.screen_jobs()) for details.
 
 ### .update_tags()
-gets an updated set of bigram tags from the job profiles and exports to 'bigrams.csv' for user to review and update the tag libraries. 
+gets an updated set of bigram tags from the job profiles and updates the keyword library in gsheet for the user to review and update. 
 
 After loading the job profiles using [.load_job_profiles()](https://github.com/taylorhickem/jobsearch/wiki/match.py/#load_job_profiles) the tags are synchronized between gsheet and sql using [.push_tag_gsheets_to_sql()](https://github.com/taylorhickem/jobsearch/wiki/text.py#push_tag_gsheet_to_sql). All future queries with the tag libraries are from the sqlite database.
+
 ```
 def update_tags():
     ...
-    tx.push_tag_gsheets_to_sql(skip=['title'])
+    tx.push_tag_gsheets_to_sql()
+    ...
 ```
 Once the profiles are loaded, new bigrams are stored to _bigrams_ __DataFrame__ using the method [.get_new_bigrams()](https://github.com/taylorhickem/jobsearch/wiki/text.py#get_new_bigrams)
 ```
     ...
     bigrams = tx.get_new_bigrams(profiles,export=True)
+    ...
 ```
-the __DataFrame__ _bigrams_ is exported to 'bigrams.csv' for the user to manually review the bigram tags and update the tag libraries accordingly.
+
+the bigrams are compared to current tag library and split into _new_tags_ and _current_tags_
+```
+    ...
+    if len(bigrams)>0:
+        lib = tx.tag_tbls['title']['data'].set_index('tag').copy()
+        current_tags = list(set(bigrams.index).intersection(set(lib.index)))
+        new_tags = list(set(bigrams.index).difference(set(lib.index)))
+    ...
+```
+update the counts for existing tags using __DataFrame__ _.update()_
+```
+        ...
+        if len(current_tags) > 0:
+            #current_bg = lib.loc[current_tags]
+            lib.update(bigrams.loc[current_tags])
+        if len(new_tags)>0:
+            new_bg = bigrams.loc[new_tags]
+        ...
+```
+append new bigram tags to current library using pandas _.concat()_. Considers for the possible scenario where either there is no initial tag library (title = new) or if there are no new tags to update (title = current).
+```
+        ...
+        scenario = 2*int(len(current_tags) > 0) + int(len(new_tags)>0)
+        if scenario == 3:   # current + new (append)
+            title = pd.concat([lib,new_bg])
+        elif scenario == 2: # current only (title = current)
+            title = lib
+        else:               # new only (title = new)
+            title = new_bg
+            title['industry'] = np.nan
+            title['score'] = np.nan
+        ...
+```
+sort tags by industry and score
+```
+        ...
+        title.reset_index(inplace=True)
+        title.sort_values(['industry', 'count'], ascending=[True,False], inplace=True)
+        ...
+```
+push updates to gsheet for the user to manually review the bigram tags and update the tag libraries accordingly.
+```
+        ...
+        rng_code = tx.tag_sheets['title']['name']
+        db.post_to_gsheet(title,rng_code,input_option='USER_ENTERED')
+```
