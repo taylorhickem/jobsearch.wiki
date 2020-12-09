@@ -18,6 +18,53 @@ new functions :
 1. [.update_jobRecords()](https://github.com/taylorhickem/jobsearch/wiki/.update_jobRecords())          update the sqlite database
 2. [.jobRecords_query()](https://github.com/taylorhickem/jobsearch/wiki/.jobRecords_query())            returns a pandas DataFrame of jobs from query parameters - salary, search keyword
 3. [.get_jobRecords_fromcard()](https://github.com/taylorhickem/jobsearch/wiki/.get_jobRecord_fromcard()) returns a dictionary of job card fields from a jobcard BeautifulSoup **Tag** object
+
+### __JobSearchWebsite__
+
+The __JobSearchWebsite__ class uses the [Selenium python package](https://selenium-python.readthedocs.io/) to load webpages from a url using the 
+
+imported modules from selenium
+```
+   ...
+   from selenium.webdriver.common.keys import Keys
+   from selenium.webdriver.chrome.options import Options
+   chrome_options = Options()
+   chrome_options.add_argument("--headless")
+   ...
+```
+
+when an instance of the class is created ex : _jobsite_, a local instance of a Chrome webdriver is created and stored to the class property _.driver_. The selenium class __Chrome__ builds the driver from the webdriver _chromedriver.exe_ that is located in the project directory.  
+```
+class JobSearchWebsite(object):
+    ...
+    self.parserStr = "html5lib"
+    def __init__(self,..):
+        ...
+        self.loadDriver()
+    ...
+    def loadDriver(self):
+      self.driver = webdriver.Chrome(executable_path=os.path.abspath('chromedriver'), options=chrome_options)
+    ...
+```
+The version of the driver must match the version of the Chrome browser. The Chrome webdriver latest version can be downloaded from [chromedriver.chromium.org](https://chromedriver.chromium.org/downloads)
+
+If the versions don't match, selenium package will raise an exception :
+```
+   raise exception_class(message, screen, stacktrace)
+     selenium.common.exceptions.SessionNotCreatedException: Message: session not created: This version of ChromeDriver only 
+     supports Chrome version 85 
+```
+
+the class function _.refresh_pageSoup()_ calls the _driver_ to fetch the page html source from a url as string and converts it into a __BeautifulSoup__ object
+```
+   ...
+    def refresh_pageSoup(self, qryURL):
+        self.driver.get(qryURL)
+        time.sleep(2)
+        pageStr = self.driver.page_source
+        self.pageSoup = bs4.BeautifulSoup(pageStr,self.parserStr)
+   ...
+```
  
 ###  [.update_jobRecords()](https://github.com/taylorhickem/jobsearch/wiki/update_jobRecords())
 
