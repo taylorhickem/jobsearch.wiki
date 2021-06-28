@@ -20,5 +20,8 @@ if successful, if you follow the link to the google spreadsheet you should see i
 2. [screen_jobs()](https://github.com/taylorhickem/jobsearch/wiki/.screen_jobs()) : no arguments, analyzes the jobs in the db, assigns a match score, filters by best match, most recent jobs and updates the screened jobs to the gsheet
 3. [update_job_profiles()](https://github.com/taylorhickem/jobsearch/wiki/mcf_profile.py#update_job_profiles) : [limit = max number of records to query], extracts structured fields and description from the job profile url and stores the records to the db
 
+## Chrome webdriver
+from time to time you will need to download and [update your Chrome webdriver version](https://github.com/taylorhickem/jobsearch/wiki/Chrome-webdriver-version-update) to match your browser version.
+
 ## disclaimer on standards, nomenclature, best practices
 This package, and the wiki, were developed with a practitioner's understanding of terms and concepts in all of the supporting functions - html, sql databases, google sheets or python in general. Given that limitation, some of the terms, concepts and methods used in this package and the documentation may not match 100% with how they are conventionally applied within the community of practice. The primary aim of the wiki is at least to be internally self-consistient with terms and concepts.  If you see something in either the code or the documentation that you think could improve either the performance of the program, or bring the code and/or documentation into better alignment with established conventions and best practices, your suggestions and feedback would be greatly appreciated!
