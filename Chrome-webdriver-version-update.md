@@ -1,4 +1,4 @@
-# update selenium webdriver
+# Chrome webdriver version update
 
 Your webdriver must match the version of your Chrome web browser, othewise you will receive an exception message:
 
