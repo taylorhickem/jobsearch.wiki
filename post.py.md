@@ -1,5 +1,5 @@
 ## module description ##
-This module uses the procedure _.update_new_posts()_ which uses responses from a google form to add new posts to database tables job and profile
+This module uses the procedure [.update_new_posts()](https://github.com/taylorhickem/jobsearch/wiki/.update_new_posts()) which uses responses from a google form to add new posts to database tables job and profile
 
 ## using the module ##
 ### from cmd line ###
@@ -37,7 +37,7 @@ import database as db
 
 ## methods ##
 * load()
-* update_new_posts()
+* [.update_new_posts()](https://github.com/taylorhickem/jobsearch/wiki/.update_new_posts())
 * jobs_from_posts()
 * profiles_from_posts()
 * jobid_from_post()
@@ -55,7 +55,7 @@ def load():
 ```
 
 ## update_new_posts() ##
-see _***_ for documentation
+see [.update_new_posts()](https://github.com/taylorhickem/jobsearch/wiki/.update_new_posts()) for documentation
 uses post responses from a google form to add new posts to database tables job and profile
 
 ## jobs_from_posts() ##
